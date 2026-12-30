@@ -8,3 +8,4 @@
 - GitHub Action: test build at every push, release with the signed APK at every tag. First release: v1.6
 - MIT license
 - README: the first part now explains the problem, how the app works, setup and privacy
+- README and release notes: setup guide in English and Italian. Minimum version stated: Android 12
