@@ -34,4 +34,4 @@ java -cp build/test io.github.aborruso.linkdetour.RuleTest
 
 It must print `test ok`. This proves the rewriting only. Whether Android delivers the link, and whether the platform's app shows the title page without playing, can be seen only on a phone: ask the user to try it, and say so until they have.
 
-`signing.jks` is git-ignored and has no copy in the repo. Keep the existing file: with a new key, installed copies cannot be updated.
+The signing key and its password live in `~/.config/link-detour/`, outside the project (see README). If they are missing, ask the user to restore their backup: with a new key, installed copies cannot be updated.

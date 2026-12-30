@@ -21,4 +21,22 @@ Android reads the hosts from the manifest, so a new site needs a new version of 
 
 ## Build
 
-`./build.sh` (Debian/Ubuntu, packages listed in the script). It creates `signing.jks` the first time: keep it, because updates must have the same signature. Do not publish it.
+`./build.sh` (Debian/Ubuntu, packages listed in the script). It creates `link-detour.apk`.
+
+### Signing key
+
+The key and its password are not in this repository. The script reads them from `~/.config/link-detour/` (`signing.jks` and `password`), and stops if they are missing.
+
+To build your own copy, create them once:
+
+```bash
+(
+umask 077
+mkdir -p ~/.config/link-detour && cd ~/.config/link-detour
+[ ! -e signing.jks ] || { echo "The key is already there"; exit 1; }
+openssl rand -hex 24 > password
+keytool -genkeypair -keystore signing.jks -storetype PKCS12 -storepass:file password -alias app -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Link Detour"
+)
+```
+
+Keep a private backup of both files: updates must have the same signature.

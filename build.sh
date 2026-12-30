@@ -3,6 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
+KEYS=$HOME/.config/link-detour # signing.jks and password: outside the project, see README
+for f in signing.jks password; do
+  [ -f "$KEYS/$f" ] || { echo "Missing $KEYS/$f: see \"Signing key\" in README.md" >&2; exit 1; }
+done
 rm -rf build; mkdir -p build/classes build/test
 javac -nowarn --release 8 -d build/test src/io/github/aborruso/linkdetour/{Rule,Page}.java test/io/github/aborruso/linkdetour/RuleTest.java
 java -cp build/test io.github.aborruso.linkdetour.RuleTest
@@ -13,7 +17,5 @@ dalvik-exchange --dex --min-sdk-version=23 --output=build/classes.dex build/clas
 aapt package -f -0 arsc -M AndroidManifest.xml -S res -I "$JAR" -F build/app.apk
 (cd build && aapt add app.apk classes.dex >/dev/null)
 zipalign -f -p 4 build/app.apk build/aligned.apk
-[ -f signing.jks ] || keytool -genkeypair -keystore signing.jks -storepass linkdetour -alias app \
-  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Link Detour"
-apksigner sign --ks signing.jks --ks-pass pass:linkdetour --out link-detour.apk build/aligned.apk
+apksigner sign --ks "$KEYS/signing.jks" --ks-pass "file:$KEYS/password" --out link-detour.apk build/aligned.apk
 apksigner verify --verbose --min-sdk-version 23 link-detour.apk
