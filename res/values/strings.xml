@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Link Detour</string>
+    <string name="intro">Netflix and Prime Video links will open the title page in the app. A few settings to change, only once.</string>
+    <string name="again">Still to do:</string>
+    <string name="do_app">In the %1$s screen choose \"In your browser\"</string>
+    <string name="do_self">In the Link Detour screen choose \"In the app\", tap \"Add link\", select all the addresses and tap \"Add\"</string>
+    <string name="toast_app">Tap \"In your browser\"</string>
+    <string name="toast_self">Tap \"In the app\", then \"Add link\" and select them all</string>
+    <string name="open_settings">Open settings</string>
+    <string name="ready">✅ All set</string>
+    <string name="ready_more">You can close this app. Keep it installed.</string>
+    <string name="try_app">Try %1$s</string>
+    <string name="note">Unofficial app, not connected to the services it opens. It goes online only to read the Prime Video page you tapped, and collects no data.</string>
+    <string name="cannot_open">Cannot open this link</string>
+</resources>

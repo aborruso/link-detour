@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro">I link di Netflix e Prime Video apriranno la scheda del titolo nell\'app. C\'è qualche impostazione da cambiare, una volta sola.</string>
+    <string name="again">Manca ancora questo:</string>
+    <string name="do_app">Nella schermata di %1$s scegli \"Nel browser\"</string>
+    <string name="do_self">Nella schermata di Link Detour scegli \"Nell\'app\", tocca \"Aggiungi link\", spunta tutti gli indirizzi e tocca \"Aggiungi\"</string>
+    <string name="toast_app">Tocca \"Nel browser\"</string>
+    <string name="toast_self">Tocca \"Nell\'app\", poi \"Aggiungi link\" e spunta tutto</string>
+    <string name="open_settings">Apri le impostazioni</string>
+    <string name="ready">✅ Tutto pronto</string>
+    <string name="ready_more">Puoi chiudere questa app. Lasciala installata.</string>
+    <string name="try_app">Prova %1$s</string>
+    <string name="note">App non ufficiale, non collegata ai servizi che apre. Va in rete solo per leggere la pagina di Prime Video che hai toccato e non raccoglie dati.</string>
+    <string name="cannot_open">Non riesco ad aprire questo link</string>
+</resources>

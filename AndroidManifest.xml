@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.aborruso.linkdetour"
+    android:versionCode="7" android:versionName="1.6">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+    <!-- Only to read the code of a title in the pages of Prime Video. Nothing is collected. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <!-- One line per app used in Rule.java -->
+        <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.amazon.avod.thirdpartyclient" />
+        <!-- To see which app gets the links while the setup is not complete. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".LinkActivity" android:exported="true"
+            android:taskAffinity="" android:excludeFromRecents="true" android:noHistory="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- One host line per site used in Rule.java -->
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data android:host="www.netflix.com" />
+                <data android:host="www.primevideo.com" />
+                <data android:host="app.primevideo.com" />
+                <data android:host="watch.amazon.com" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
