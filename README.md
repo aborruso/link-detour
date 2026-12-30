@@ -20,7 +20,10 @@ After the setup there is nothing else to do: you never need to open Link Detour 
 
 ## Install
 
-You need Android 6 or later, and the Netflix or Prime Video app. There is no ready-made APK to download yet: you have to [build it](#build).
+You need Android 6 or later, and the Netflix or Prime Video app.
+
+1. On the phone, download [link-detour.apk](https://github.com/aborruso/link-detour/releases/latest/download/link-detour.apk).
+2. Open the file. The app is not on the Play Store, so Android asks you to allow the installation from the browser or the file manager you are using.
 
 The first time you open Link Detour, it takes you to the Android settings to change, one screen at a time:
 
@@ -50,13 +53,23 @@ The Prime Video code (GTI) is read in the page. If it is not there, or the app i
 1. `Rule.java`: a new entry in `ALL`.
 2. `AndroidManifest.xml`: the hosts in the intent filter, and the app package in `<queries>`.
 3. `RuleTest.java`: some links to check.
-4. Raise `versionCode` and `versionName`, then run `./build.sh`.
+4. Raise `versionCode` and `versionName`, and the version in the User-Agent of `Page.java`.
 
 Android reads the hosts from the manifest, so a new site needs a new version of the app. After the update, users must also select the new addresses in "Open by default".
 
 ## Build
 
 `./build.sh` (Debian/Ubuntu, packages listed in the script). It creates `link-detour.apk`.
+
+### Release
+
+GitHub builds the app (`.github/workflows/build.yml`): a test APK at every push to `main`, signed with a throwaway key, and a release with the signed APK at every version tag.
+
+```bash
+git tag v1.7 && git push origin v1.7
+```
+
+The tag must be the `versionName` of the manifest. The signing key is in the repository secrets `SIGNING_KEY` (the file in base64) and `SIGNING_PASSWORD`.
 
 ### Signing key
 
