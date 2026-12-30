@@ -20,7 +20,7 @@ On top of the README steps for a new rule or version:
 
 - `Page.java`: the User-Agent contains the version number.
 - `res/values/strings.xml` and `res/values-it/strings.xml`: `intro` and `note` name the services. Edit both languages.
-- `README.md`: the setup steps, in English and Italian, quote the labels of `strings.xml` and the hosts of the manifest. The release notes have the same steps.
+- `README.md`: in English only. The setup steps quote the labels of `res/values/strings.xml` and the hosts of the manifest. The release notes have the same steps.
 - `Rule.java`: `examples` needs one link for each host in the manifest. `MainActivity` uses them to know if the setup is complete, so a missing host shows "All set" too early.
 
 ## Check

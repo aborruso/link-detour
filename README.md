@@ -20,7 +20,7 @@ After the setup there is nothing else to do: you never need to open Link Detour 
 
 ## Install
 
-You need Android 12 or later, and the Netflix or Prime Video app. Istruzioni in italiano più sotto, in «Dopo l'installazione».
+You need Android 12 or later, and the Netflix or Prime Video app.
 
 1. On the phone, download [link-detour.apk](https://github.com/aborruso/link-detour/releases/latest/download/link-detour.apk).
 2. Open the file. The app is not on the Play Store, so Android asks you to allow the installation from the browser or the file manager you are using.
@@ -44,26 +44,6 @@ Notes:
 - Link Detour does not become the default browser. It goes online only to read the Prime Video page you tapped.
 - If you have trouble signing in to Prime Video, set it back to "In the app" for the time you need to sign in.
 - To uninstall: remove Link Detour and set Netflix and Prime Video back to "In the app".
-
-## Dopo l'installazione (una volta sola)
-
-Serve Android 12 o successivo. L'APK non viene dal Play Store: Android chiede di autorizzare l'installazione.
-
-1. Apri Link Detour: apre da sola le impostazioni giuste, una schermata dopo l'altra. Se la successiva non compare, torna indietro.
-2. Schermata di **Netflix**: scegli **Nel browser**.
-3. Schermata di **Prime Video**: scegli **Nel browser**.
-4. Schermata di **Link Detour**: scegli **Nell'app**, tocca **Aggiungi link**, spunta tutti gli indirizzi e tocca **Aggiungi**: `www.netflix.com`, `www.primevideo.com`, `app.primevideo.com`, `watch.amazon.com`.
-5. Alla fine compare **✅ Tutto pronto**. Poi l'app non va più aperta, ma deve restare installata.
-
-Note:
-
-- Se è installata solo una fra Netflix e Prime Video, il passo dell'altra non viene chiesto.
-- "Aggiungi link" si vede solo dopo aver scelto "Nell'app".
-- I nomi delle voci possono cambiare secondo la marca del telefono (provato su un Pixel).
-- Questi passi non si possono evitare: Android li riserva all'utente.
-- Link Detour non diventa il browser predefinito. Va in rete solo per leggere la pagina di Prime Video toccata.
-- Se l'accesso a Prime Video dà problemi, rimettila su "Nell'app" per il tempo di entrare.
-- Per disinstallare: togli Link Detour e rimetti Netflix e Prime Video su "Nell'app".
 
 ## Privacy
 
