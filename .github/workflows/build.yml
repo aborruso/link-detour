@@ -1,0 +1,59 @@
+name: Build
+
+# Push to main: test build, signed with a throwaway key. Tag vX.Y: signed build and release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    if: "!startsWith(github.ref, 'refs/tags/')"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y default-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java
+      - name: Throwaway key
+        run: |
+          mkdir -p ~/.config/link-detour && cd ~/.config/link-detour
+          openssl rand -hex 24 > password
+          keytool -genkeypair -keystore signing.jks -storetype PKCS12 -storepass:file password -alias app -keyalg RSA -keysize 2048 -validity 30 -dname "CN=Link Detour test"
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: link-detour-test
+          path: link-detour.apk
+          retention-days: 7
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version in the manifest
+        run: grep -qF "android:versionName=\"${TAG#v}\"" AndroidManifest.xml
+      - run: sudo apt-get update && sudo apt-get install -y default-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java
+      - name: Signing key
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          umask 077
+          mkdir -p ~/.config/link-detour && cd ~/.config/link-detour
+          printf %s "$SIGNING_KEY" | base64 -d > signing.jks
+          printf '%s\n' "$SIGNING_PASSWORD" > password
+      - run: ./build.sh
+      - name: Same signature as the installed copies
+        run: apksigner verify --print-certs link-detour.apk | grep -qi 14e377ece7cbd55bc3d9dd502c62cee0584d72696039e5a1dfa7f629c1a16f29
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$TAG" link-detour.apk --verify-tag --title "Link Detour ${TAG#v}" --generate-notes
