@@ -1,6 +1,41 @@
 # Link Detour
 
-A tiny Android app that rewrites some links and opens them in the right app. It is not the default browser. It goes online only for Prime Video.
+**Open the page of a film or a series, not the player.**
+
+On an Android phone you search for a film or a series, tap the link of a streaming service, and most of the time the video starts playing. But maybe you only wanted to read what it is about, and then decide where and when to watch it.
+
+Link Detour is a small Android app that fixes this. When you tap one of those links, it opens the **title page** in the app of the service: you read the information, and press play only if you want to.
+
+It works with **Netflix** and **Prime Video**.
+
+## How it works
+
+1. You tap a link, for example in the results of a search.
+2. Android hands it to Link Detour, which changes it from "play this" to "show the page of this".
+3. The Netflix or Prime Video app opens on the title page.
+
+For example, `netflix.com/watch/81392163` starts the video, while `netflix.com/title/81392163` shows its page. Link Detour turns the first into the second.
+
+After the setup there is nothing else to do: you never need to open Link Detour again, just keep it installed. If something goes wrong, the link opens in the browser as usual.
+
+## Install
+
+You need Android 6 or later, and the Netflix or Prime Video app. There is no ready-made APK to download yet: you have to [build it](#build).
+
+The first time you open Link Detour, it takes you to the Android settings to change, one screen at a time:
+
+- for Netflix and Prime Video, choose "In your browser", so that they stop taking the links;
+- for Link Detour, choose "In the app", tap "Add link", select all the addresses and tap "Add".
+
+When it says "All set", you can close it.
+
+## Privacy
+
+Link Detour collects no data. It handles only the links of the sites listed below, and it is not your default browser. It goes online in one case only: for links to the Prime Video website, it reads the page you tapped to find the code that the app needs.
+
+It is an unofficial app, not connected to Netflix or Amazon.
+
+## Links it changes
 
 | Site | From | To |
 |---|---|---|
