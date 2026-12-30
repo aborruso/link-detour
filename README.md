@@ -88,3 +88,7 @@ keytool -genkeypair -keystore signing.jks -storetype PKCS12 -storepass:file pass
 ```
 
 Keep a private backup of both files: updates must have the same signature.
+
+## License
+
+[MIT](LICENSE)

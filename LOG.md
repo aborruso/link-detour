@@ -6,4 +6,5 @@
 - First publication on GitHub
 - Signing key and password moved to `~/.config/link-detour/`, with a new password. Same key, same signature. `build.sh` stops if they are missing
 - GitHub Action: test build at every push, release with the signed APK at every tag. First release: v1.6
+- MIT license
 - README: the first part now explains the problem, how the app works, setup and privacy
